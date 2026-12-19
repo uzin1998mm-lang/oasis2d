@@ -4,7 +4,8 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 
 ADMIN_PASS = "123456"
 DATA_FILE = "oasis_2d.json"
-TIMES = ("5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM, "10:00PM")
+TIMES = ("5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM", "10:00 PM")
+
 MM_TZ = timezone(timedelta(hours=6, minutes=30))
 
 def today_str(): return datetime.now(MM_TZ).strftime("%Y/%m/%d")
