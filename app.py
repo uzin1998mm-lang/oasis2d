@@ -69,7 +69,8 @@ class WehtmlbHandler(BaseHTTPRequestHandler):
         if u.path == "/admin":
             pw = q.get("pw", [""])[0]
             if pw != ADMIN_PASS:
-                self.(f"<html><head>{CSS}</head><body>{DESERT_BG}<div class='wrap'><div class='card'><h2 style='text-align:center;color:#fde047'>🔒 ADMIN LOGIN</h2><form action='/admin'><input type='password' name='pw' placeholder='Password'><button class='adm-btn'>ဝင်မည်</button></form></div></div></body></html>"); return
+                self.html(f"<html><head>{CSS}</head><body>{DESERT_BG}<div class='wrap'><div class='card'><h2 style='text-align:center;color:#fde047'>🔒 ADMIN LOGIN</h2><form action='/admin'><input type='password' name='pw' placeholder='Password'><button class='adm-btn'>ဝင်မည်</button></form></div></div></body></html>"); return
+
             msg = "<div id='tst' class='toast'> SAVED!</div><script>setTimeout(()=>{{let t=document.getElementById('tst');if(t)t.style.display='none';history.replaceState(null,'','/admin?pw="+pw+"');}},1000);</script>" if q.get("ok") else ""
 
             cls_note = "<div style='background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;padding:8px;border-radius:8px;text-align:center;margin-bottom:10px;font-size:13px'>🚫 ယနေ့ ဗုဒ္ဓဟူးနေ့ ပိတ်ရက်ဖြစ်ပါသည်</div>" if is_wednesday() else ""
